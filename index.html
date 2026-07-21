@@ -3,477 +3,388 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alex 2026中级会计冲刺中心</title>
+<title>Alex & Alice 中会冲刺中心</title>
 
 <style>
-:root{
- --bg:#f4f6f9;
- --card:#ffffff;
- --text:#222;
- --blue:#2563eb;
- --green:#22c55e;
- --shadow:0 4px 12px rgba(0,0,0,.1);
-}
-
-.dark{
- --bg:#0f172a;
- --card:#1e293b;
- --text:#f1f5f9;
- --blue:#3b82f6;
- --green:#22c55e;
-}
-
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
-}
 
 body{
- font-family:"Microsoft YaHei",sans-serif;
- background:var(--bg);
- color:var(--text);
- transition:.3s;
+font-family:Microsoft YaHei;
+background:#0f172a;
+color:white;
+margin:0;
+padding:20px;
 }
 
-.header{
- background:linear-gradient(135deg,#2563eb,#06b6d4);
- color:white;
- padding:30px;
- text-align:center;
-}
-
-.container{
- max-width:1200px;
- margin:auto;
- padding:20px;
-}
-
-.topbar{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-bottom:20px;
-}
-
-button{
- border:none;
- padding:10px 15px;
- border-radius:10px;
- cursor:pointer;
-}
-
-.themeBtn{
- background:#111827;
- color:white;
+h1{
+text-align:center;
 }
 
 .card{
- background:var(--card);
- padding:20px;
- border-radius:15px;
- margin-bottom:20px;
- box-shadow:var(--shadow);
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
 }
 
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
- gap:20px;
+.user{
+border:1px solid #334155;
+padding:15px;
+margin-top:15px;
+border-radius:12px;
 }
 
-.stat{
- text-align:center;
+button{
+background:#22c55e;
+border:none;
+color:white;
+padding:10px 15px;
+border-radius:10px;
+cursor:pointer;
+margin:5px;
 }
 
-.stat h2{
- color:var(--blue);
+button:hover{
+opacity:.9;
 }
 
 .progress{
- width:100%;
- background:#d1d5db;
- border-radius:10px;
- overflow:hidden;
- margin-top:8px;
+width:100%;
 }
 
-.bar{
- height:22px;
- background:var(--green);
- width:0%;
- text-align:center;
- color:white;
+input[type=range]{
+width:100%;
 }
 
-.chapter{
- display:flex;
- justify-content:space-between;
- padding:10px;
- border-bottom:1px solid #ddd;
+.stat{
+font-size:18px;
+margin:8px 0;
 }
 
-.chapter:hover{
- background:rgba(0,0,0,.03);
-}
-
-.high{
- color:#ef4444;
- font-weight:bold;
-}
-
-.resource{
- display:block;
- padding:12px;
- background:#2563eb;
- color:white;
- text-decoration:none;
- margin-top:8px;
- border-radius:8px;
-}
-
-.resource:hover{
- opacity:.9;
-}
-
-#checkinBtn{
- background:#22c55e;
- color:white;
- width:100%;
-}
-
-.footer{
- text-align:center;
- padding:20px;
- opacity:.7;
-}
-
-@media(max-width:768px){
- .chapter{
-  flex-direction:column;
-  gap:6px;
- }
-}
 </style>
 </head>
 
 <body>
 
-<div class="header">
-<h1>📚 Alex 2026中级会计冲刺中心</h1>
-<p>财务管理 + 经济法</p>
-</div>
-
-<div class="container">
-
-<div class="topbar">
-<h2>Dashboard</h2>
-<button class="themeBtn" onclick="toggleTheme()">🌙 深色模式</button>
-</div>
-
-<div class="grid">
-
-<div class="card stat">
-<h2 id="daysLeft">--</h2>
-<p>距离考试天数</p>
-</div>
-
-<div class="card stat">
-<h2 id="totalRate">0%</h2>
-<p>总体完成率</p>
-</div>
-
-<div class="card stat">
-<h2 id="streak">0</h2>
-<p>连续打卡天数</p>
-</div>
-
-</div>
+<h1>📚 Alex & Alice 中级会计冲刺中心</h1>
 
 <div class="card">
-<h2>🔥 今日建议</h2>
-<br>
-<p id="suggestion">
-优先学习：投资管理、公司法、合同法
-</p>
+<h2>⏳ 距离考试</h2>
+<h1 id="days">--</h1>
 </div>
 
 <div class="card">
 
-<h2>📊 财务管理</h2>
+<h2>Alex</h2>
 
-<div class="progress">
-<div id="fmBar" class="bar">0%</div>
+<div class="user">
+
+<div class="stat">
+连续打卡：
+<span id="alexStreak">0</span>
+天
 </div>
 
-<br>
-
-<div class="chapter">
-<label><input class="fm" type="checkbox"> 第一章 总论（2-3分）</label>
+<div class="stat">
+学习时长：
+<span id="alexHours">0</span>
+小时
 </div>
 
-<div class="chapter">
-<label><input class="fm" type="checkbox"> 第二章 财务管理基础（5-10分）</label>
-</div>
-
-<div class="chapter">
-<label><input class="fm" type="checkbox"> 第三章 预算管理（5-8分）</label>
-</div>
-
-<div class="chapter">
-<label><input class="fm" type="checkbox"> 第四章 筹资管理上（5-10分）</label>
-</div>
-
-<div class="chapter high">
-<label><input class="fm" type="checkbox"> 第五章 筹资管理下 🔥</label>
-</div>
-
-<div class="chapter high">
-<label><input class="fm" type="checkbox"> 第六章 投资管理 🔥</label>
-</div>
-
-<div class="chapter high">
-<label><input class="fm" type="checkbox"> 第七章 营运资金管理 🔥</label>
-</div>
-
-<div class="chapter high">
-<label><input class="fm" type="checkbox"> 第八章 成本管理 🔥</label>
-</div>
-
-<div class="chapter">
-<label><input class="fm" type="checkbox"> 第九章 收入分配管理</label>
-</div>
-
-<div class="chapter">
-<label><input class="fm" type="checkbox"> 第十章 财务分析评价</label>
-</div>
-
-</div>
-
-<div class="card">
-
-<h2>⚖️ 经济法</h2>
-
-<div class="progress">
-<div id="jjBar" class="bar">0%</div>
-</div>
-
-<br>
-
-<div class="chapter">
-<label><input class="jj" type="checkbox"> 第一章 总论</label>
-</div>
-
-<div class="chapter high">
-<label><input class="jj" type="checkbox"> 第二章 公司法律制度 🔥</label>
-</div>
-
-<div class="chapter">
-<label><input class="jj" type="checkbox"> 第三章 合伙企业法律制度</label>
-</div>
-
-<div class="chapter high">
-<label><input class="jj" type="checkbox"> 第四章 物权法律制度 🔥</label>
-</div>
-
-<div class="chapter high">
-<label><input class="jj" type="checkbox"> 第五章 合同法律制度 🔥</label>
-</div>
-
-<div class="chapter high">
-<label><input class="jj" type="checkbox"> 第六章 金融法律制度 🔥</label>
-</div>
-
-<div class="chapter">
-<label><input class="jj" type="checkbox"> 第七章 财政法律制度</label>
-</div>
-
-</div>
-
-<div class="card">
-
-<h2>📅 学习打卡</h2>
-<br>
-
-<p>连续学习天数：</p>
-
-<h2 id="streak2">0</h2>
-
-<br>
-
-<button id="checkinBtn" onclick="checkin()">
-✅ 今日打卡
+<button onclick="checkin('Alex')">
+✅ Alex打卡
 </button>
 
+<button onclick="addHour('Alex')">
+➕1小时
+</button>
+
+<br><br>
+
+财务管理：
+
+<span id="alexFinance">0</span>%
+
+<input
+type="range"
+min="0"
+max="100"
+id="alexFinanceRange"
+onchange="saveProgress('Alex')"
+>
+
+<br><br>
+
+经济法：
+
+<span id="alexLaw">0</span>%
+
+<input
+type="range"
+min="0"
+max="100"
+id="alexLawRange"
+onchange="saveProgress('Alex')"
+>
+
+</div>
+
 </div>
 
 <div class="card">
 
-<h2>📚 资料库</h2>
+<h2>Alice</h2>
 
-#📄 三色笔记</a>
-#
-#📄 高频考点</a>
-<a class="resource"-top:15px;">
-后续上传PDF后，把 # 改成文件名称即可。
-</p>
+<div class="user">
+
+<div class="stat">
+连续打卡：
+<span id="aliceStreak">0</span>
+天
+</div>
+
+<div class="stat">
+学习时长：
+<span id="aliceHours">0</span>
+小时
+</div>
+
+<button onclick="checkin('Alice')">
+✅ Alice打卡
+</button>
+
+<button onclick="addHour('Alice')">
+➕1小时
+</button>
+
+<br><br>
+
+财务管理：
+
+<span id="aliceFinance">0</span>%
+
+<input
+type="range"
+min="0"
+max="100"
+id="aliceFinanceRange"
+onchange="saveProgress('Alice')"
+>
+
+<br><br>
+
+经济法：
+
+<span id="aliceLaw">0</span>%
+
+<input
+type="range"
+min="0"
+max="100"
+id="aliceLawRange"
+onchange="saveProgress('Alice')"
+>
+
+</div>
 
 </div>
 
 <div class="card">
+<h2>🏆 排行榜</h2>
 
-<h2>🎯 冲刺优先级</h2>
-<br>
-
-<p>★★★★★ 财务管理 第六章 投资管理</p>
-<p>★★★★★ 财务管理 第五章 筹资管理（下）</p>
-<p>★★★★★ 经济法 第二章 公司法</p>
-<p>★★★★★ 经济法 第五章 合同法</p>
-<p>★★★★☆ 财务管理 第七章</p>
-<p>★★★★☆ 经济法 第六章</p>
+<div id="rankArea"></div>
 
 </div>
 
-</div>
+<script type="module">
 
-<div class="footer">
-Alex Exam Dashboard © 2026
-</div>
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-<script>
-
-function saveData(){
- let fm=[];
- document.querySelectorAll(".fm")
- .forEach(item=>fm.push(item.checked));
-
- let jj=[];
- document.querySelectorAll(".jj")
- .forEach(item=>jj.push(item.checked));
-
- localStorage.setItem("fm",JSON.stringify(fm));
- localStorage.setItem("jj",JSON.stringify(jj));
+import {
+getDatabase,
+ref,
+get,
+update
 }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-function loadData(){
+const firebaseConfig = {
+apiKey: "AIzaSyCasfzDB9C3QfpZpYwqaPawqa-2lWighpI",
+authDomain: "alex-alice-study.firebaseapp.com",
+databaseURL:
+"https://alex-alice-study-default-rtdb.firebaseio.com",
+projectId: "alex-alice-study",
+storageBucket:
+"alex-alice-study.firebasestorage.app",
+messagingSenderId: "366187900599",
+appId:
+"1:366187900599:web:98e444caf83c4d379ee732"
+};
 
- let fm=JSON.parse(localStorage.getItem("fm")||"[]");
+const app=initializeApp(firebaseConfig);
 
- document.querySelectorAll(".fm").forEach((item,i)=>{
-   item.checked=fm[i]||false;
- });
+const db=getDatabase(app);
 
- let jj=JSON.parse(localStorage.getItem("jj")||"[]");
+window.checkin=async function(name){
 
- document.querySelectorAll(".jj").forEach((item,i)=>{
-   item.checked=jj[i]||false;
- });
+let userRef=ref(db,name);
 
-}
+let snapshot=await get(userRef);
 
-function updateProgress(){
+let data=snapshot.val();
 
- let fm=document.querySelectorAll(".fm");
- let fmChecked=document.querySelectorAll(".fm:checked");
-
- let fmRate=Math.round(
- fmChecked.length/fm.length*100
- );
-
- document.getElementById("fmBar").style.width=fmRate+"%";
- document.getElementById("fmBar").innerHTML=fmRate+"%";
-
- let jj=document.querySelectorAll(".jj");
- let jjChecked=document.querySelectorAll(".jj:checked");
-
- let jjRate=Math.round(
- jjChecked.length/jj.length*100
- );
-
- document.getElementById("jjBar").style.width=jjRate+"%";
- document.getElementById("jjBar").innerHTML=jjRate+"%";
-
- let total=Math.round(
- ((fmChecked.length+jjChecked.length)/(fm.length+jj.length))*100
- );
-
- document.getElementById("totalRate").innerHTML=total+"%";
-
- saveData();
-}
-
-document.querySelectorAll("input").forEach(item=>{
- item.addEventListener("change",updateProgress);
+await update(userRef,{
+streak:(data.streak||0)+1,
+todayCheckin:true
 });
+
+loadAll();
+
+}
+
+window.addHour=async function(name){
+
+let userRef=ref(db,name);
+
+let snapshot=await get(userRef);
+
+let data=snapshot.val();
+
+await update(userRef,{
+totalHours:(data.totalHours||0)+1
+});
+
+loadAll();
+
+}
+
+window.saveProgress=async function(name){
+
+let finance=0;
+let law=0;
+
+if(name==="Alex"){
+
+finance=
+document.getElementById(
+"alexFinanceRange"
+).value;
+
+law=
+document.getElementById(
+"alexLawRange"
+).value;
+
+}
+
+if(name==="Alice"){
+
+finance=
+document.getElementById(
+"aliceFinanceRange"
+).value;
+
+law=
+document.getElementById(
+"aliceLawRange"
+).value;
+
+}
+
+await update(ref(db,name),{
+financeProgress:Number(finance),
+lawProgress:Number(law)
+});
+
+loadAll();
+
+}
+
+async function loadAll(){
+
+const alex=
+(await get(ref(db,"Alex"))).val();
+
+const alice=
+(await get(ref(db,"Alice"))).val();
+
+document.getElementById("alexStreak")
+.innerHTML=alex.streak||0;
+
+document.getElementById("alexHours")
+.innerHTML=alex.totalHours||0;
+
+document.getElementById("aliceStreak")
+.innerHTML=alice.streak||0;
+
+document.getElementById("aliceHours")
+.innerHTML=alice.totalHours||0;
+
+document.getElementById("alexFinance")
+.innerHTML=alex.financeProgress||0;
+
+document.getElementById("alexLaw")
+.innerHTML=alex.lawProgress||0;
+
+document.getElementById("aliceFinance")
+.innerHTML=alice.financeProgress||0;
+
+document.getElementById("aliceLaw")
+.innerHTML=alice.lawProgress||0;
+
+document.getElementById(
+"alexFinanceRange"
+).value=alex.financeProgress||0;
+
+document.getElementById(
+"alexLawRange"
+).value=alex.lawProgress||0;
+
+document.getElementById(
+"aliceFinanceRange"
+).value=alice.financeProgress||0;
+
+document.getElementById(
+"aliceLawRange"
+).value=alice.lawProgress||0;
+
+let rank=`
+
+🥇 Alex：
+${alex.totalHours}小时
+
+<br><br>
+
+🥈 Alice：
+${alice.totalHours}小时
+
+`;
+
+document.getElementById(
+"rankArea"
+).innerHTML=rank;
+
+}
+
+loadAll();
 
 function countdown(){
 
- let exam=new Date("2026-09-05");
+let exam=new Date("2026-09-05");
 
- let now=new Date();
+let now=new Date();
 
- let diff=exam-now;
+let days=Math.ceil(
+(exam-now)/(1000*60*60*24)
+);
 
- let days=Math.ceil(
- diff/(1000*60*60*24)
- );
-
- document.getElementById("daysLeft").innerHTML=days;
-}
-
-function checkin(){
-
- let today=new Date().toDateString();
-
- let last=localStorage.getItem("lastCheck");
-
- if(last===today){
-   alert("今天已经打卡啦！");
-   return;
- }
-
- let streak=
- Number(localStorage.getItem("streak")||0);
-
- streak++;
-
- localStorage.setItem("streak",streak);
-
- localStorage.setItem("lastCheck",today);
-
- loadStreak();
-
- alert("打卡成功！");
-}
-
-function loadStreak(){
-
- let streak=
- localStorage.getItem("streak")||0;
-
- document.getElementById("streak").innerHTML=streak;
- document.getElementById("streak2").innerHTML=streak;
-}
-
-function toggleTheme(){
-
- document.body.classList.toggle("dark");
-
- localStorage.setItem(
-   "theme",
-   document.body.classList.contains("dark")
- );
+document.getElementById(
+"days"
+).innerHTML=days+"天";
 
 }
 
-if(localStorage.getItem("theme")==="true"){
- document.body.classList.add("dark");
-}
-
-loadData();
-updateProgress();
 countdown();
-loadStreak();
 
 </script>
 
