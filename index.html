@@ -3,119 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alex 的学习资源库</title>
+
+<title>中级会计备考中心</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
 
 body{
-    font-family:"Microsoft YaHei",sans-serif;
-    background:#f4f7fb;
-    color:#333;
+    font-family: "Microsoft YaHei";
+    background:#f4f6f9;
+    margin:0;
+    padding:0;
 }
 
 .header{
-    background:linear-gradient(135deg,#2563eb,#06b6d4);
+    background:linear-gradient(135deg,#2563eb,#0ea5e9);
     color:white;
-    padding:60px 20px;
     text-align:center;
+    padding:40px;
 }
 
-.header h1{
-    font-size:42px;
-    margin-bottom:10px;
-}
-
-.header p{
-    font-size:18px;
+h1{
+    margin:0;
 }
 
 .container{
     max-width:1200px;
-    margin:30px auto;
+    margin:auto;
     padding:20px;
-}
-
-.stats{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:20px;
-    margin-bottom:40px;
 }
 
 .card{
     background:white;
-    padding:25px;
     border-radius:15px;
-    box-shadow:0 4px 10px rgba(0,0,0,.08);
-    text-align:center;
-}
-
-.card h2{
-    color:#2563eb;
-    font-size:32px;
-}
-
-.section{
-    margin-bottom:40px;
-}
-
-.section h2{
-    margin-bottom:20px;
-    color:#1e3a8a;
-}
-
-.skills{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
-}
-
-.skill-box{
-    background:white;
     padding:20px;
-    border-radius:15px;
-    box-shadow:0 3px 8px rgba(0,0,0,.08);
+    margin-bottom:25px;
+    box-shadow:0 4px 10px rgba(0,0,0,.1);
 }
 
-.skill-box ul{
-    margin-left:20px;
-    margin-top:10px;
+.chapter{
+    display:flex;
+    justify-content:space-between;
+    padding:12px;
+    border-bottom:1px solid #eee;
 }
 
-.resources{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
+.chapter:hover{
+    background:#f8fafc;
 }
 
-.resource{
-    background:white;
-    padding:20px;
-    border-radius:15px;
-    box-shadow:0 3px 8px rgba(0,0,0,.08);
-    transition:.3s;
+.high{
+    color:red;
+    font-weight:bold;
 }
 
-.resource:hover{
-    transform:translateY(-5px);
-}
-
-.tag{
-    display:inline-block;
-    background:#dbeafe;
-    color:#1d4ed8;
-    padding:5px 10px;
-    border-radius:20px;
-    margin-top:10px;
-    font-size:14px;
-}
-
-.progress{
+.progress-container{
+    width:100%;
     background:#ddd;
     border-radius:10px;
     overflow:hidden;
@@ -123,150 +65,231 @@ body{
 }
 
 .progress-bar{
-    height:20px;
+    height:25px;
     background:#22c55e;
+    width:0%;
+    text-align:center;
+    color:white;
+    line-height:25px;
+}
+
+.summary{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.summary-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,.1);
 }
 
 .footer{
-    background:#1e293b;
-    color:white;
     text-align:center;
     padding:20px;
-    margin-top:40px;
+    color:#666;
 }
-</style>
 
+input[type=checkbox]{
+    transform:scale(1.3);
+}
+
+</style>
 </head>
+
 <body>
 
 <div class="header">
-    <h1>📚 Alex 学习资源库</h1>
-    <p>财务 · 数据分析 · AI · 自动化办公</p>
+    <h1>📚 2026中级会计备考中心</h1>
+    <p>目标：一次通过财务管理 + 经济法</p>
 </div>
 
 <div class="container">
 
-    <div class="stats">
-        <div class="card">
-            <h2>32</h2>
-            <p>课程资源</p>
-        </div>
+<div class="summary">
 
-        <div class="card">
-            <h2>18</h2>
-            <p>学习笔记</p>
-        </div>
+<div class="summary-card">
+<h2 id="fmRate">0%</h2>
+<p>财务管理完成率</p>
+</div>
 
-        <div class="card">
-            <h2>12</h2>
-            <p>技能专题</p>
-        </div>
+<div class="summary-card">
+<h2 id="jjRate">0%</h2>
+<p>经济法完成率</p>
+</div>
 
-        <div class="card">
-            <h2>76%</h2>
-            <p>年度目标完成率</p>
-        </div>
-    </div>
+</div>
 
-    <div class="section">
-        <h2>🎯 技能发展路线</h2>
+<!-- 财务管理 -->
 
-        <div class="skills">
+<div class="card">
 
-            <div class="skill-box">
-                <h3>财务数字化</h3>
-                <ul>
-                    <li>Excel Advanced</li>
-                    <li>Power Query</li>
-                    <li>Power BI</li>
-                    <li>Dashboard</li>
-                </ul>
-            </div>
+<h2>📊 财务管理</h2>
 
-            <div class="skill-box">
-                <h3>自动化办公</h3>
-                <ul>
-                    <li>Python</li>
-                    <li>VBA</li>
-                    <li>Power Automate</li>
-                    <li>M365 Copilot</li>
-                </ul>
-            </div>
+<div class="progress-container">
+<div class="progress-bar" id="fmBar">0%</div>
+</div>
 
-            <div class="skill-box">
-                <h3>职业成长</h3>
-                <ul>
-                    <li>财务分析</li>
-                    <li>商业思维</li>
-                    <li>项目管理</li>
-                    <li>英语沟通</li>
-                </ul>
-            </div>
+<br>
 
-        </div>
-    </div>
+<div class="chapter">
+<label><input type="checkbox" class="fm"> 第一章 总论</label>
+<span>2-3分</span>
+</div>
 
-    <div class="section">
-        <h2>📖 学习资源</h2>
+<div class="chapter">
+<label><input type="checkbox" class="fm"> 第二章 财务管理基础</label>
+<span>5-10分</span>
+</div>
 
-        <div class="resources">
+<div class="chapter">
+<label><input type="checkbox" class="fm"> 第三章 预算管理</label>
+<span>5-8分</span>
+</div>
 
-            <div class="resource">
-                <h3>Excel 高级技巧</h3>
-                <p>办公效率提升课程</p>
-                <span class="tag">中级</span>
-            </div>
+<div class="chapter">
+<label><input type="checkbox" class="fm"> 第四章 筹资管理（上）</label>
+<span>5-10分</span>
+</div>
 
-            <div class="resource">
-                <h3>Power BI 数据分析</h3>
-                <p>报表与可视化</p>
-                <span class="tag">高级</span>
-            </div>
+<div class="chapter high">
+<label><input type="checkbox" class="fm"> 第五章 筹资管理（下）🔥</label>
+<span>10-15分</span>
+</div>
 
-            <div class="resource">
-                <h3>Python 自动化</h3>
-                <p>自动处理财务数据</p>
-                <span class="tag">中级</span>
-            </div>
+<div class="chapter high">
+<label><input type="checkbox" class="fm"> 第六章 投资管理🔥</label>
+<span>10-15分</span>
+</div>
 
-            <div class="resource">
-                <h3>M365 Copilot</h3>
-                <p>AI办公效率工具</p>
-                <span class="tag">热门</span>
-            </div>
+<div class="chapter high">
+<label><input type="checkbox" class="fm"> 第七章 营运资金管理🔥</label>
+<span>5-10分</span>
+</div>
 
-        </div>
-    </div>
+<div class="chapter high">
+<label><input type="checkbox" class="fm"> 第八章 成本管理🔥</label>
+<span>5-10分</span>
+</div>
 
-    <div class="section">
-        <h2>✅ 当前学习进度</h2>
+<div class="chapter">
+<label><input type="checkbox" class="fm"> 第九章 收入与分配管理</label>
+<span>5-10分</span>
+</div>
 
-        <p>Excel Advanced (85%)</p>
-        <div class="progress">
-            <div class="progress-bar" style="width:85%"></div>
-        </div>
+<div class="chapter">
+<label><input type="checkbox" class="fm"> 第十章 财务分析与评价</label>
+<span>5-8分</span>
+</div>
 
-        <br>
+</div>
 
-        <p>Power BI (60%)</p>
-        <div class="progress">
-            <div class="progress-bar" style="width:60%"></div>
-        </div>
+<!-- 经济法 -->
 
-        <br>
+<div class="card">
 
-        <p>Python (30%)</p>
-        <div class="progress">
-            <div class="progress-bar" style="width:30%"></div>
-        </div>
+<h2>⚖️ 经济法</h2>
 
-    </div>
+<div class="progress-container">
+<div class="progress-bar" id="jjBar">0%</div>
+</div>
+
+<br>
+
+<div class="chapter">
+<label><input type="checkbox" class="jj"> 第一章 总论</label>
+<span>5分</span>
+</div>
+
+<div class="chapter high">
+<label><input type="checkbox" class="jj"> 第二章 公司法律制度🔥</label>
+<span>18-23分</span>
+</div>
+
+<div class="chapter">
+<label><input type="checkbox" class="jj"> 第三章 合伙企业法律制度</label>
+<span>6-10分</span>
+</div>
+
+<div class="chapter high">
+<label><input type="checkbox" class="jj"> 第四章 物权法律制度🔥</label>
+<span>8-12分</span>
+</div>
+
+<div class="chapter high">
+<label><input type="checkbox" class="jj"> 第五章 合同法律制度🔥</label>
+<span>15-22分</span>
+</div>
+
+<div class="chapter high">
+<label><input type="checkbox" class="jj"> 第六章 金融法律制度🔥</label>
+<span>10-15分</span>
+</div>
+
+<div class="chapter">
+<label><input type="checkbox" class="jj"> 第七章 财政法律制度</label>
+<span>6-10分</span>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>🎯 冲刺优先顺序</h2>
+
+<p>★★★★★ 财务管理 第六章 投资管理</p>
+<p>★★★★★ 财务管理 第五章 筹资管理（下）</p>
+<p>★★★★★ 经济法 第二章 公司法</p>
+<p>★★★★★ 经济法 第五章 合同法</p>
+<p>★★★★ 财务管理 第七章 营运资金管理</p>
+<p>★★★★ 经济法 第六章 金融法</p>
+
+</div>
 
 </div>
 
 <div class="footer">
-    © 2026 Alex Learning Library
+Alex 中级会计备考系统
 </div>
+
+<script>
+
+function updateProgress(){
+
+const fm=document.querySelectorAll('.fm');
+const fmChecked=document.querySelectorAll('.fm:checked');
+
+const fmRate=Math.round(
+fmChecked.length/fm.length*100
+);
+
+document.getElementById("fmBar").style.width=fmRate+"%";
+document.getElementById("fmBar").innerText=fmRate+"%";
+document.getElementById("fmRate").innerText=fmRate+"%";
+
+const jj=document.querySelectorAll('.jj');
+const jjChecked=document.querySelectorAll('.jj:checked');
+
+const jjRate=Math.round(
+jjChecked.length/jj.length*100
+);
+
+document.getElementById("jjBar").style.width=jjRate+"%";
+document.getElementById("jjBar").innerText=jjRate+"%";
+document.getElementById("jjRate").innerText=jjRate+"%";
+
+}
+
+document.querySelectorAll("input").forEach(item=>{
+item.addEventListener("change",updateProgress);
+});
+
+updateProgress();
+
+</script>
 
 </body>
 </html>
