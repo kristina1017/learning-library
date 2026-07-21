@@ -3,291 +3,477 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>中级会计备考中心</title>
+<title>Alex 2026中级会计冲刺中心</title>
 
 <style>
+:root{
+ --bg:#f4f6f9;
+ --card:#ffffff;
+ --text:#222;
+ --blue:#2563eb;
+ --green:#22c55e;
+ --shadow:0 4px 12px rgba(0,0,0,.1);
+}
+
+.dark{
+ --bg:#0f172a;
+ --card:#1e293b;
+ --text:#f1f5f9;
+ --blue:#3b82f6;
+ --green:#22c55e;
+}
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
 
 body{
-    font-family: "Microsoft YaHei";
-    background:#f4f6f9;
-    margin:0;
-    padding:0;
+ font-family:"Microsoft YaHei",sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ transition:.3s;
 }
 
 .header{
-    background:linear-gradient(135deg,#2563eb,#0ea5e9);
-    color:white;
-    text-align:center;
-    padding:40px;
-}
-
-h1{
-    margin:0;
+ background:linear-gradient(135deg,#2563eb,#06b6d4);
+ color:white;
+ padding:30px;
+ text-align:center;
 }
 
 .container{
-    max-width:1200px;
-    margin:auto;
-    padding:20px;
+ max-width:1200px;
+ margin:auto;
+ padding:20px;
+}
+
+.topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:20px;
+}
+
+button{
+ border:none;
+ padding:10px 15px;
+ border-radius:10px;
+ cursor:pointer;
+}
+
+.themeBtn{
+ background:#111827;
+ color:white;
 }
 
 .card{
-    background:white;
-    border-radius:15px;
-    padding:20px;
-    margin-bottom:25px;
-    box-shadow:0 4px 10px rgba(0,0,0,.1);
+ background:var(--card);
+ padding:20px;
+ border-radius:15px;
+ margin-bottom:20px;
+ box-shadow:var(--shadow);
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:20px;
+}
+
+.stat{
+ text-align:center;
+}
+
+.stat h2{
+ color:var(--blue);
+}
+
+.progress{
+ width:100%;
+ background:#d1d5db;
+ border-radius:10px;
+ overflow:hidden;
+ margin-top:8px;
+}
+
+.bar{
+ height:22px;
+ background:var(--green);
+ width:0%;
+ text-align:center;
+ color:white;
 }
 
 .chapter{
-    display:flex;
-    justify-content:space-between;
-    padding:12px;
-    border-bottom:1px solid #eee;
+ display:flex;
+ justify-content:space-between;
+ padding:10px;
+ border-bottom:1px solid #ddd;
 }
 
 .chapter:hover{
-    background:#f8fafc;
+ background:rgba(0,0,0,.03);
 }
 
 .high{
-    color:red;
-    font-weight:bold;
+ color:#ef4444;
+ font-weight:bold;
 }
 
-.progress-container{
-    width:100%;
-    background:#ddd;
-    border-radius:10px;
-    overflow:hidden;
-    margin-top:10px;
+.resource{
+ display:block;
+ padding:12px;
+ background:#2563eb;
+ color:white;
+ text-decoration:none;
+ margin-top:8px;
+ border-radius:8px;
 }
 
-.progress-bar{
-    height:25px;
-    background:#22c55e;
-    width:0%;
-    text-align:center;
-    color:white;
-    line-height:25px;
+.resource:hover{
+ opacity:.9;
 }
 
-.summary{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
-}
-
-.summary-card{
-    background:white;
-    padding:20px;
-    border-radius:15px;
-    text-align:center;
-    box-shadow:0 4px 10px rgba(0,0,0,.1);
+#checkinBtn{
+ background:#22c55e;
+ color:white;
+ width:100%;
 }
 
 .footer{
-    text-align:center;
-    padding:20px;
-    color:#666;
+ text-align:center;
+ padding:20px;
+ opacity:.7;
 }
 
-input[type=checkbox]{
-    transform:scale(1.3);
+@media(max-width:768px){
+ .chapter{
+  flex-direction:column;
+  gap:6px;
+ }
 }
-
 </style>
 </head>
 
 <body>
 
 <div class="header">
-    <h1>📚 2026中级会计备考中心</h1>
-    <p>目标：一次通过财务管理 + 经济法</p>
+<h1>📚 Alex 2026中级会计冲刺中心</h1>
+<p>财务管理 + 经济法</p>
 </div>
 
 <div class="container">
 
-<div class="summary">
-
-<div class="summary-card">
-<h2 id="fmRate">0%</h2>
-<p>财务管理完成率</p>
+<div class="topbar">
+<h2>Dashboard</h2>
+<button class="themeBtn" onclick="toggleTheme()">🌙 深色模式</button>
 </div>
 
-<div class="summary-card">
-<h2 id="jjRate">0%</h2>
-<p>经济法完成率</p>
+<div class="grid">
+
+<div class="card stat">
+<h2 id="daysLeft">--</h2>
+<p>距离考试天数</p>
+</div>
+
+<div class="card stat">
+<h2 id="totalRate">0%</h2>
+<p>总体完成率</p>
+</div>
+
+<div class="card stat">
+<h2 id="streak">0</h2>
+<p>连续打卡天数</p>
 </div>
 
 </div>
 
-<!-- 财务管理 -->
+<div class="card">
+<h2>🔥 今日建议</h2>
+<br>
+<p id="suggestion">
+优先学习：投资管理、公司法、合同法
+</p>
+</div>
 
 <div class="card">
 
 <h2>📊 财务管理</h2>
 
-<div class="progress-container">
-<div class="progress-bar" id="fmBar">0%</div>
+<div class="progress">
+<div id="fmBar" class="bar">0%</div>
 </div>
 
 <br>
 
 <div class="chapter">
-<label><input type="checkbox" class="fm"> 第一章 总论</label>
-<span>2-3分</span>
+<label><input class="fm" type="checkbox"> 第一章 总论（2-3分）</label>
 </div>
 
 <div class="chapter">
-<label><input type="checkbox" class="fm"> 第二章 财务管理基础</label>
-<span>5-10分</span>
+<label><input class="fm" type="checkbox"> 第二章 财务管理基础（5-10分）</label>
 </div>
 
 <div class="chapter">
-<label><input type="checkbox" class="fm"> 第三章 预算管理</label>
-<span>5-8分</span>
+<label><input class="fm" type="checkbox"> 第三章 预算管理（5-8分）</label>
 </div>
 
 <div class="chapter">
-<label><input type="checkbox" class="fm"> 第四章 筹资管理（上）</label>
-<span>5-10分</span>
+<label><input class="fm" type="checkbox"> 第四章 筹资管理上（5-10分）</label>
 </div>
 
 <div class="chapter high">
-<label><input type="checkbox" class="fm"> 第五章 筹资管理（下）🔥</label>
-<span>10-15分</span>
+<label><input class="fm" type="checkbox"> 第五章 筹资管理下 🔥</label>
 </div>
 
 <div class="chapter high">
-<label><input type="checkbox" class="fm"> 第六章 投资管理🔥</label>
-<span>10-15分</span>
+<label><input class="fm" type="checkbox"> 第六章 投资管理 🔥</label>
 </div>
 
 <div class="chapter high">
-<label><input type="checkbox" class="fm"> 第七章 营运资金管理🔥</label>
-<span>5-10分</span>
+<label><input class="fm" type="checkbox"> 第七章 营运资金管理 🔥</label>
 </div>
 
 <div class="chapter high">
-<label><input type="checkbox" class="fm"> 第八章 成本管理🔥</label>
-<span>5-10分</span>
+<label><input class="fm" type="checkbox"> 第八章 成本管理 🔥</label>
 </div>
 
 <div class="chapter">
-<label><input type="checkbox" class="fm"> 第九章 收入与分配管理</label>
-<span>5-10分</span>
+<label><input class="fm" type="checkbox"> 第九章 收入分配管理</label>
 </div>
 
 <div class="chapter">
-<label><input type="checkbox" class="fm"> 第十章 财务分析与评价</label>
-<span>5-8分</span>
-</div>
-
-</div>
-
-<!-- 经济法 -->
-
-<div class="card">
-
-<h2>⚖️ 经济法</h2>
-
-<div class="progress-container">
-<div class="progress-bar" id="jjBar">0%</div>
-</div>
-
-<br>
-
-<div class="chapter">
-<label><input type="checkbox" class="jj"> 第一章 总论</label>
-<span>5分</span>
-</div>
-
-<div class="chapter high">
-<label><input type="checkbox" class="jj"> 第二章 公司法律制度🔥</label>
-<span>18-23分</span>
-</div>
-
-<div class="chapter">
-<label><input type="checkbox" class="jj"> 第三章 合伙企业法律制度</label>
-<span>6-10分</span>
-</div>
-
-<div class="chapter high">
-<label><input type="checkbox" class="jj"> 第四章 物权法律制度🔥</label>
-<span>8-12分</span>
-</div>
-
-<div class="chapter high">
-<label><input type="checkbox" class="jj"> 第五章 合同法律制度🔥</label>
-<span>15-22分</span>
-</div>
-
-<div class="chapter high">
-<label><input type="checkbox" class="jj"> 第六章 金融法律制度🔥</label>
-<span>10-15分</span>
-</div>
-
-<div class="chapter">
-<label><input type="checkbox" class="jj"> 第七章 财政法律制度</label>
-<span>6-10分</span>
+<label><input class="fm" type="checkbox"> 第十章 财务分析评价</label>
 </div>
 
 </div>
 
 <div class="card">
 
-<h2>🎯 冲刺优先顺序</h2>
+<h2>⚖️ 经济法</h2>
+
+<div class="progress">
+<div id="jjBar" class="bar">0%</div>
+</div>
+
+<br>
+
+<div class="chapter">
+<label><input class="jj" type="checkbox"> 第一章 总论</label>
+</div>
+
+<div class="chapter high">
+<label><input class="jj" type="checkbox"> 第二章 公司法律制度 🔥</label>
+</div>
+
+<div class="chapter">
+<label><input class="jj" type="checkbox"> 第三章 合伙企业法律制度</label>
+</div>
+
+<div class="chapter high">
+<label><input class="jj" type="checkbox"> 第四章 物权法律制度 🔥</label>
+</div>
+
+<div class="chapter high">
+<label><input class="jj" type="checkbox"> 第五章 合同法律制度 🔥</label>
+</div>
+
+<div class="chapter high">
+<label><input class="jj" type="checkbox"> 第六章 金融法律制度 🔥</label>
+</div>
+
+<div class="chapter">
+<label><input class="jj" type="checkbox"> 第七章 财政法律制度</label>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>📅 学习打卡</h2>
+<br>
+
+<p>连续学习天数：</p>
+
+<h2 id="streak2">0</h2>
+
+<br>
+
+<button id="checkinBtn" onclick="checkin()">
+✅ 今日打卡
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>📚 资料库</h2>
+
+#📄 三色笔记</a>
+#
+#📄 高频考点</a>
+<a class="resource"-top:15px;">
+后续上传PDF后，把 # 改成文件名称即可。
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>🎯 冲刺优先级</h2>
+<br>
 
 <p>★★★★★ 财务管理 第六章 投资管理</p>
 <p>★★★★★ 财务管理 第五章 筹资管理（下）</p>
 <p>★★★★★ 经济法 第二章 公司法</p>
 <p>★★★★★ 经济法 第五章 合同法</p>
-<p>★★★★ 财务管理 第七章 营运资金管理</p>
-<p>★★★★ 经济法 第六章 金融法</p>
+<p>★★★★☆ 财务管理 第七章</p>
+<p>★★★★☆ 经济法 第六章</p>
 
 </div>
 
 </div>
 
 <div class="footer">
-Alex 中级会计备考系统
+Alex Exam Dashboard © 2026
 </div>
 
 <script>
 
-function updateProgress(){
+function saveData(){
+ let fm=[];
+ document.querySelectorAll(".fm")
+ .forEach(item=>fm.push(item.checked));
 
-const fm=document.querySelectorAll('.fm');
-const fmChecked=document.querySelectorAll('.fm:checked');
+ let jj=[];
+ document.querySelectorAll(".jj")
+ .forEach(item=>jj.push(item.checked));
 
-const fmRate=Math.round(
-fmChecked.length/fm.length*100
-);
+ localStorage.setItem("fm",JSON.stringify(fm));
+ localStorage.setItem("jj",JSON.stringify(jj));
+}
 
-document.getElementById("fmBar").style.width=fmRate+"%";
-document.getElementById("fmBar").innerText=fmRate+"%";
-document.getElementById("fmRate").innerText=fmRate+"%";
+function loadData(){
 
-const jj=document.querySelectorAll('.jj');
-const jjChecked=document.querySelectorAll('.jj:checked');
+ let fm=JSON.parse(localStorage.getItem("fm")||"[]");
 
-const jjRate=Math.round(
-jjChecked.length/jj.length*100
-);
+ document.querySelectorAll(".fm").forEach((item,i)=>{
+   item.checked=fm[i]||false;
+ });
 
-document.getElementById("jjBar").style.width=jjRate+"%";
-document.getElementById("jjBar").innerText=jjRate+"%";
-document.getElementById("jjRate").innerText=jjRate+"%";
+ let jj=JSON.parse(localStorage.getItem("jj")||"[]");
+
+ document.querySelectorAll(".jj").forEach((item,i)=>{
+   item.checked=jj[i]||false;
+ });
 
 }
 
+function updateProgress(){
+
+ let fm=document.querySelectorAll(".fm");
+ let fmChecked=document.querySelectorAll(".fm:checked");
+
+ let fmRate=Math.round(
+ fmChecked.length/fm.length*100
+ );
+
+ document.getElementById("fmBar").style.width=fmRate+"%";
+ document.getElementById("fmBar").innerHTML=fmRate+"%";
+
+ let jj=document.querySelectorAll(".jj");
+ let jjChecked=document.querySelectorAll(".jj:checked");
+
+ let jjRate=Math.round(
+ jjChecked.length/jj.length*100
+ );
+
+ document.getElementById("jjBar").style.width=jjRate+"%";
+ document.getElementById("jjBar").innerHTML=jjRate+"%";
+
+ let total=Math.round(
+ ((fmChecked.length+jjChecked.length)/(fm.length+jj.length))*100
+ );
+
+ document.getElementById("totalRate").innerHTML=total+"%";
+
+ saveData();
+}
+
 document.querySelectorAll("input").forEach(item=>{
-item.addEventListener("change",updateProgress);
+ item.addEventListener("change",updateProgress);
 });
 
+function countdown(){
+
+ let exam=new Date("2026-09-05");
+
+ let now=new Date();
+
+ let diff=exam-now;
+
+ let days=Math.ceil(
+ diff/(1000*60*60*24)
+ );
+
+ document.getElementById("daysLeft").innerHTML=days;
+}
+
+function checkin(){
+
+ let today=new Date().toDateString();
+
+ let last=localStorage.getItem("lastCheck");
+
+ if(last===today){
+   alert("今天已经打卡啦！");
+   return;
+ }
+
+ let streak=
+ Number(localStorage.getItem("streak")||0);
+
+ streak++;
+
+ localStorage.setItem("streak",streak);
+
+ localStorage.setItem("lastCheck",today);
+
+ loadStreak();
+
+ alert("打卡成功！");
+}
+
+function loadStreak(){
+
+ let streak=
+ localStorage.getItem("streak")||0;
+
+ document.getElementById("streak").innerHTML=streak;
+ document.getElementById("streak2").innerHTML=streak;
+}
+
+function toggleTheme(){
+
+ document.body.classList.toggle("dark");
+
+ localStorage.setItem(
+   "theme",
+   document.body.classList.contains("dark")
+ );
+
+}
+
+if(localStorage.getItem("theme")==="true"){
+ document.body.classList.add("dark");
+}
+
+loadData();
 updateProgress();
+countdown();
+loadStreak();
 
 </script>
 
