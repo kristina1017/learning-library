@@ -1,391 +1,55 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alex & Alice 中会冲刺中心</title>
+<title>Code Notes</title>
 
-<style>
-
-body{
-font-family:Microsoft YaHei;
-background:#0f172a;
-color:white;
-margin:0;
-padding:20px;
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-t{
+    margin:0;
+    background:#1e1e1e;
+    color:white;
+    font-family:Consolas;
 }
 
-h1{
-text-align:center;
+.header{
+    padding:10px;
+    background:#252526;
+    border-bottom:1px solid #333;
 }
 
-.card{
-background:#1e293b;
-padding:20px;
-border-radius:15px;
-margin-bottom:20px;
+.editor{
+    width:100%;
+    height:calc(100vh - 50px);
+    background:#1e1e1e;
+    color:white;
+    border:none;
+    outline:none;
+    resize:none;
+    font-size:15px;
+    padding:20px;
+    font-family:Consolas;
 }
-
-.user{
-border:1px solid #334155;
-padding:15px;
-margin-top:15px;
-border-radius:12px;
-}
-
-button{
-background:#22c55e;
-border:none;
-color:white;
-padding:10px 15px;
-border-radius:10px;
-cursor:pointer;
-margin:5px;
-}
-
-button:hover{
-opacity:.9;
-}
-
-.progress{
-width:100%;
-}
-
-input[type=range]{
-width:100%;
-}
-
-.stat{
-font-size:18px;
-margin:8px 0;
-}
-
 </style>
 </head>
 
 <body>
 
-<h1>📚 Alex & Alice 中级会计冲刺中心</h1>
-
-<div class="card">
-<h2>⏳ 距离考试</h2>
-<h1 id="days">--</h1>
+<div class="header">
+📒 VS Code Notes
 </div>
 
-<div class="card">
+<textarea class="editor" id="note"></textarea>
 
-<h2>Alex</h2>
+<script>
+const note = document.getElementById("note");
 
-<div class="user">
+note.value =
+localStorage.getItem("notes") || "";
 
-<div class="stat">
-连续打卡：
-<span id="alexStreak">0</span>
-天
-</div>
-
-<div class="stat">
-学习时长：
-<span id="alexHours">0</span>
-小时
-</div>
-
-<button onclick="checkin('Alex')">
-✅ Alex打卡
-</button>
-
-<button onclick="addHour('Alex')">
-➕1小时
-</button>
-
-<br><br>
-
-财务管理：
-
-<span id="alexFinance">0</span>%
-
-<input
-type="range"
-min="0"
-max="100"
-id="alexFinanceRange"
-onchange="saveProgress('Alex')"
->
-
-<br><br>
-
-经济法：
-
-<span id="alexLaw">0</span>%
-
-<input
-type="range"
-min="0"
-max="100"
-id="alexLawRange"
-onchange="saveProgress('Alex')"
->
-
-</div>
-
-</div>
-
-<div class="card">
-
-<h2>Alice</h2>
-
-<div class="user">
-
-<div class="stat">
-连续打卡：
-<span id="aliceStreak">0</span>
-天
-</div>
-
-<div class="stat">
-学习时长：
-<span id="aliceHours">0</span>
-小时
-</div>
-
-<button onclick="checkin('Alice')">
-✅ Alice打卡
-</button>
-
-<button onclick="addHour('Alice')">
-➕1小时
-</button>
-
-<br><br>
-
-财务管理：
-
-<span id="aliceFinance">0</span>%
-
-<input
-type="range"
-min="0"
-max="100"
-id="aliceFinanceRange"
-onchange="saveProgress('Alice')"
->
-
-<br><br>
-
-经济法：
-
-<span id="aliceLaw">0</span>%
-
-<input
-type="range"
-min="0"
-max="100"
-id="aliceLawRange"
-onchange="saveProgress('Alice')"
->
-
-</div>
-
-</div>
-
-<div class="card">
-<h2>🏆 排行榜</h2>
-
-<div id="rankArea"></div>
-
-</div>
-
-<script type="module">
-
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
-getDatabase,
-ref,
-get,
-update
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-const firebaseConfig = {
-apiKey: "AIzaSyCasfzDB9C3QfpZpYwqaPawqa-2lWighpI",
-authDomain: "alex-alice-study.firebaseapp.com",
-databaseURL:
-"https://alex-alice-study-default-rtdb.firebaseio.com",
-projectId: "alex-alice-study",
-storageBucket:
-"alex-alice-study.firebasestorage.app",
-messagingSenderId: "366187900599",
-appId:
-"1:366187900599:web:98e444caf83c4d379ee732"
-};
-
-const app=initializeApp(firebaseConfig);
-
-const db=getDatabase(app);
-
-window.checkin=async function(name){
-
-let userRef=ref(db,name);
-
-let snapshot=await get(userRef);
-
-let data=snapshot.val();
-
-await update(userRef,{
-streak:(data.streak||0)+1,
-todayCheckin:true
+note.addEventListener("input",()=>{
+    localStorage.setItem("notes",note.value);
 });
-
-loadAll();
-
-}
-
-window.addHour=async function(name){
-
-let userRef=ref(db,name);
-
-let snapshot=await get(userRef);
-
-let data=snapshot.val();
-
-await update(userRef,{
-totalHours:(data.totalHours||0)+1
-});
-
-loadAll();
-
-}
-
-window.saveProgress=async function(name){
-
-let finance=0;
-let law=0;
-
-if(name==="Alex"){
-
-finance=
-document.getElementById(
-"alexFinanceRange"
-).value;
-
-law=
-document.getElementById(
-"alexLawRange"
-).value;
-
-}
-
-if(name==="Alice"){
-
-finance=
-document.getElementById(
-"aliceFinanceRange"
-).value;
-
-law=
-document.getElementById(
-"aliceLawRange"
-).value;
-
-}
-
-await update(ref(db,name),{
-financeProgress:Number(finance),
-lawProgress:Number(law)
-});
-
-loadAll();
-
-}
-
-async function loadAll(){
-
-const alex=
-(await get(ref(db,"Alex"))).val();
-
-const alice=
-(await get(ref(db,"Alice"))).val();
-
-document.getElementById("alexStreak")
-.innerHTML=alex.streak||0;
-
-document.getElementById("alexHours")
-.innerHTML=alex.totalHours||0;
-
-document.getElementById("aliceStreak")
-.innerHTML=alice.streak||0;
-
-document.getElementById("aliceHours")
-.innerHTML=alice.totalHours||0;
-
-document.getElementById("alexFinance")
-.innerHTML=alex.financeProgress||0;
-
-document.getElementById("alexLaw")
-.innerHTML=alex.lawProgress||0;
-
-document.getElementById("aliceFinance")
-.innerHTML=alice.financeProgress||0;
-
-document.getElementById("aliceLaw")
-.innerHTML=alice.lawProgress||0;
-
-document.getElementById(
-"alexFinanceRange"
-).value=alex.financeProgress||0;
-
-document.getElementById(
-"alexLawRange"
-).value=alex.lawProgress||0;
-
-document.getElementById(
-"aliceFinanceRange"
-).value=alice.financeProgress||0;
-
-document.getElementById(
-"aliceLawRange"
-).value=alice.lawProgress||0;
-
-let rank=`
-
-🥇 Alex：
-${alex.totalHours}小时
-
-<br><br>
-
-🥈 Alice：
-${alice.totalHours}小时
-
-`;
-
-document.getElementById(
-"rankArea"
-).innerHTML=rank;
-
-}
-
-loadAll();
-
-function countdown(){
-
-let exam=new Date("2026-09-05");
-
-let now=new Date();
-
-let days=Math.ceil(
-(exam-now)/(1000*60*60*24)
-);
-
-document.getElementById(
-"days"
-).innerHTML=days+"天";
-
-}
-
-countdown();
-
 </script>
 
 </body>
