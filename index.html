@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAP Notes Editor</title><style>body{margin:0;background:#1e1e1e;color:#ddd;font-family:Segoe UI;height:100vh;display:flex;flex-direction:column}#top{height:42px;background:#252526;display:flex;align-items:center;padding:0 12px;font-weight:600}#editor{flex:1}</style><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css"></head><body><div id="top">📝 SAP Notes Editor - 自动保存</div><textarea id="editor">"BSEG"."BUKRS" Company Code
+"BSEG"."BELNR" Doc No
+
+// 没link到
+
+CASE WHEN
+    'YES'
+ELSE
+    'NO'
+END</textarea><script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script><script>var e=CodeMirror.fromTextArea(document.getElementById('editor'),{theme:'material-darker',lineNumbers:true,mode:'text/x-csrc'});var s=localStorage.getItem('sap-notes');if(s)e.setValue(s);e.on('change',()=>localStorage.setItem('sap-notes',e.getValue()));</script></body></html>
