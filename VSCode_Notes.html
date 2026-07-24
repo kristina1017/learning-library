@@ -28,7 +28,7 @@ WHERE STATUS='PENDING';
 # Python 示例
 for i in range(5):
     print(i)` ,
-language:'sql',theme:'vs-dark',automaticLayout:true,minimap:{enabled:true},fontSize:15
+language:'javascript',theme:'vs-dark',automaticLayout:true,minimap:{enabled:true},fontSize:15
 });
 editor.onDidChangeModelContent(()=>{localStorage.setItem('vscode-notes',editor.getValue());});
 monaco.editor.addCommand(monaco.KeyMod.CtrlCmd|monaco.KeyCode.KeyS,function(){localStorage.setItem('vscode-notes',editor.getValue());alert('已保存');});
