@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VS Code Notes</title>
+<style>
+body{margin:0;background:#1e1e1e;color:#fff;font-family:Segoe UI,sans-serif;height:100vh;overflow:hidden}
+#top{height:40px;background:#252526;display:flex;align-items:center;padding:0 12px;border-bottom:1px solid #333}
+#container{height:calc(100vh - 40px)}
+</style>
+</head>
+<body>
+<div id="top">📝 VS Code Notes - 自动保存到浏览器</div>
+<div id="container"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
+<script>
+require.config({paths:{vs:'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs'}});
+require(['vs/editor/editor.main'],function(){
+const editor=monaco.editor.create(document.getElementById('container'),{
+value:localStorage.getItem('vscode-notes')||`# 欢迎使用
+
+-- SQL 示例
+SELECT *
+FROM AP_INVOICE
+WHERE STATUS='PENDING';
+
+# Python 示例
+for i in range(5):
+    print(i)` ,
+language:'sql',theme:'vs-dark',automaticLayout:true,minimap:{enabled:true},fontSize:15
+});
+editor.onDidChangeModelContent(()=>{localStorage.setItem('vscode-notes',editor.getValue());});
+monaco.editor.addCommand(monaco.KeyMod.CtrlCmd|monaco.KeyCode.KeyS,function(){localStorage.setItem('vscode-notes',editor.getValue());alert('已保存');});
+});
+</script>
+</body>
+</html>
